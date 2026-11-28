@@ -10,6 +10,22 @@
   document.head.appendChild(css);
   var btn = document.createElement('button'); btn.id = 'lvnBell'; btn.type = 'button'; btn.setAttribute('aria-label', 'الإشعارات'); btn.innerHTML = '🔔<span id="lvnBellN"></span>';
   var panel = document.createElement('div'); panel.id = 'lvnPanel';
+  // يتجنّب تغطية أي رابط/زر في أعلى الصفحة (مثل «← الرئيسية»): ينزل تحت أدنى عنصر يتقاطع معه
+  function place() {
+    try {
+      btn.style.top = '12px'; var r = btn.getBoundingClientRect(), low = 0;
+      if (!r.width) return;
+      var els = document.querySelectorAll('a,button,input,select,.logo,h1');
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i]; if (e === btn || btn.contains(e) || panel.contains(e)) continue;
+        var q = e.getBoundingClientRect(); if (!q.width || !q.height || q.top > 140) continue;
+        if (getComputedStyle(e).position === 'fixed') continue;
+        if (q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top) low = Math.max(low, q.bottom);
+      }
+      if (low) btn.style.top = Math.min(low + 8, 200) + 'px';
+    } catch (x) {}
+  }
+  window.addEventListener('resize', place); window.addEventListener('load', function () { setTimeout(place, 300); });
   function mount() { document.body.appendChild(btn); document.body.appendChild(panel); start(); }
   function call(action, post, body) {
     var t = tok(); if (!t) return Promise.resolve(null);
@@ -19,7 +35,7 @@
   }
   function draw(d) {
     var n = (d && d.unread) || 0, el = document.getElementById('lvnBellN');
-    btn.classList.add('show'); btn.classList.toggle('on', n > 0);
+    btn.classList.add('show'); btn.classList.toggle('on', n > 0); place(); setTimeout(place, 400);
     el.style.display = n ? 'block' : 'none'; el.textContent = n > 99 ? '99+' : n;
     var items = (d && d.items) || [], h = '<div class="h">إشعاراتك ورسائلك مع الإدارة</div>';
     if (!items.length) h += '<div class="e">لا توجد إشعارات</div>';

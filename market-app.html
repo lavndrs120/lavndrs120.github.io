@@ -1333,17 +1333,17 @@ function bhResellerHtml(r) {
     bhDetails('عن عضوية الريسلر', (GATE_OFFERS.reseller || {}).body) + '</div>';
 }
 function bhAddBizHtml(f) {
-  const tyc = !!f.capacity, paid = tyc ? 0 : (f.seatsPaid || 0), reqs = f.requests || [];
+  const paid = f.seatsPaid || 0, reqs = f.requests || [];
   const busy = {}; reqs.forEach(function (r) { if (r.status === 'pending' || r.status === 'approved') busy[r.idx] = r.status; });
   const free = []; for (let i = 1; i <= paid; i++) if (!busy[i]) free.push(i);
   const pend = reqs.filter(function (r) { return r.status === 'pending'; });
   const inp = 'width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);border:1px solid var(--glass-border);border-radius:10px;color:#fff;font-size:13px;padding:10px;margin-top:8px;outline:none;';
   let h = '<div style="margin-top:16px;padding:14px;border:1px solid rgba(201,168,76,.35);border-radius:14px;background:rgba(201,168,76,.05);text-align:right;">' +
     '<div style="font-size:14px;font-weight:800;color:var(--gold);margin-bottom:4px;">➕ أضف بزنساً إلى سوقك</div>' +
-    '<div style="font-size:11px;color:var(--text-dim);line-height:1.9;margin-bottom:6px;">اربط شيت طلبات البزنس؛ يراجعه الأدمن ثم يقبله أو يرفضه.</div>';
+    '<div style="font-size:11px;color:var(--text-dim);line-height:1.9;margin-bottom:6px;">اربط شيت طلبات البزنس بأحد مقاعدك المدفوعة؛ يراجعه الأدمن (وحالة الدفع) ثم يقبله أو يرفضه.</div>';
   if (pend.length) h += '<div style="font-size:11.5px;color:var(--gold);margin-bottom:6px;">⏳ قيد المراجعة: ' + pend.map(function (r) { return esc(r.name) + ' (مقعد ' + r.idx + ')'; }).join('، ') + '</div>';
-  if (!tyc && !free.length) return h + '<div style="font-size:12px;color:var(--text-faint);">لا مقعد مدفوع شاغر لإضافة بزنس — ادفع الدفعة التالية لفتح مقعد.</div></div>';
-  h += (tyc ? '' : '<select id="bzIdx" style="' + inp + '">' + free.map(function (i) { return '<option value="' + i + '">مقعد ' + i + '</option>'; }).join('') + '</select>') +
+  if (!free.length) return h + '<div style="font-size:12px;color:var(--text-faint);">لا مقعد مدفوع شاغر لإضافة بزنس — ادفع الدفعة التالية لفتح مقعد.</div></div>';
+  h += '<select id="bzIdx" style="' + inp + '">' + free.map(function (i) { return '<option value="' + i + '">مقعد ' + i + '</option>'; }).join('') + '</select>' +
     '<input id="bzName" maxlength="80" placeholder="اسم البزنس / البراند" style="' + inp + '">' +
     '<input id="bzSheet" placeholder="رابط شيت الطلبات أو معرّفه" style="' + inp + 'direction:ltr;text-align:left;">';
   if (f.platformFull) {
@@ -1480,7 +1480,6 @@ async function renderBuilderHub(fresh) {
         '<div style="font-size:16px;font-weight:800;color:var(--gold);margin:6px 0 4px;">' + esc(tierNameAr(i.tier)) + (i.country ? ' — ' + esc(i.country) : '') + '</div>' +
         '<div style="font-size:12px;color:#6EE7B7;">✅ عضويتك مفعّلة' + (i.endDate ? ' · حتى ' + esc(bhEnd(i.endDate)) : '') + '</div>' +
         ((i.tier === 'tycoon' || i.tier === 'tycoon_sector') ? '<div style="margin:12px 0 4px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.05);font-size:12px;line-height:2;text-align:right;"><b style="color:var(--gold);">🗺️ مقر التايكون</b><br>مؤشراتك المسموحة: <b>' + (i.tier === 'tycoon' ? 20 : 400) + '</b> مؤشر سوق مستقل، وفي كل مؤشر حتى 120 بزنساً وبراند. تُنشأ وتُدار من «مؤشر سوقك».<br>وتبني أيضاً حتى <b>' + (i.tier === 'tycoon' ? 20 : 400) + '</b> تطبيق طلبات لبزنساتك من «ابنِ تطبيق طلباتك».</div>' : '') +
-        ((i.tier === 'tycoon' || i.tier === 'tycoon_sector') && h.tycoon ? bhAddBizHtml(h.tycoon) : '') +
         gateFormsBox(i.tier, true) +
         '<a href="' + gateHelpWhatsAppUrl(i.tier) + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:12px;color:var(--text-faint);">تحتاج مساعدة؟</a></div>');
     });
@@ -3946,6 +3945,22 @@ window.addEventListener('load', function() {
   document.head.appendChild(css);
   var btn = document.createElement('button'); btn.id = 'lvnBell'; btn.type = 'button'; btn.setAttribute('aria-label', 'الإشعارات'); btn.innerHTML = '🔔<span id="lvnBellN"></span>';
   var panel = document.createElement('div'); panel.id = 'lvnPanel';
+  // يتجنّب تغطية أي رابط/زر في أعلى الصفحة (مثل «← الرئيسية»): ينزل تحت أدنى عنصر يتقاطع معه
+  function place() {
+    try {
+      btn.style.top = '12px'; var r = btn.getBoundingClientRect(), low = 0;
+      if (!r.width) return;
+      var els = document.querySelectorAll('a,button,input,select,.logo,h1');
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i]; if (e === btn || btn.contains(e) || panel.contains(e)) continue;
+        var q = e.getBoundingClientRect(); if (!q.width || !q.height || q.top > 140) continue;
+        if (getComputedStyle(e).position === 'fixed') continue;
+        if (q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top) low = Math.max(low, q.bottom);
+      }
+      if (low) btn.style.top = Math.min(low + 8, 200) + 'px';
+    } catch (x) {}
+  }
+  window.addEventListener('resize', place); window.addEventListener('load', function () { setTimeout(place, 300); });
   function mount() { document.body.appendChild(btn); document.body.appendChild(panel); start(); }
   function call(action, post, body) {
     var t = tok(); if (!t) return Promise.resolve(null);
@@ -3955,7 +3970,7 @@ window.addEventListener('load', function() {
   }
   function draw(d) {
     var n = (d && d.unread) || 0, el = document.getElementById('lvnBellN');
-    btn.classList.add('show'); btn.classList.toggle('on', n > 0);
+    btn.classList.add('show'); btn.classList.toggle('on', n > 0); place(); setTimeout(place, 400);
     el.style.display = n ? 'block' : 'none'; el.textContent = n > 99 ? '99+' : n;
     var items = (d && d.items) || [], h = '<div class="h">إشعاراتك ورسائلك مع الإدارة</div>';
     if (!items.length) h += '<div class="e">لا توجد إشعارات</div>';
@@ -3985,6 +4000,5 @@ window.addEventListener('load', function() {
 <script>
 (function(){var n=0;setInterval(function(){var w=document.getElementById('gsiButtonWrap');if(!w||!window.MKT_loginUI)return;if(!document.getElementById('mktLg'))MKT_loginUI();else if(document.getElementById('mktToCode')==null&&document.getElementById('mktE')||document.getElementById('mktK')||document.getElementById('mktG'))w.style.display='none';},500);})();
 </script>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d361bba7041d4a1bbc4d5aba1003356b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
