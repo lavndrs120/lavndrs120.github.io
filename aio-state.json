@@ -246,6 +246,19 @@
     "description": "تقرير توقعات أوراكل، عدد المقاعد وسعر الحزمة",
     "date": "2026-11-28"
    }
+  },
+  {
+   "id": "magma-package",
+   "title": "What is the Magma activity directory?",
+   "description": "Magma is a market directory and internal market membership",
+   "slug": "what-is-the-magma-activity-directory",
+   "date": "2026-11-29",
+   "devto": null,
+   "ar": {
+    "title": "ما هي دليل المagma؟",
+    "description": "دليل المagma هو دليل لاستكشاف السوق والأنشطة من خلال المagma",
+    "date": "2026-11-29"
+   }
   }
  ],
  "failed": {}
