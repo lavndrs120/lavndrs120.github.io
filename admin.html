@@ -653,7 +653,7 @@ async function sendUserNote() {
   const email = document.getElementById('nsEmail').value.trim(), body = document.getElementById('nsBody').value.trim(), title = document.getElementById('nsTitle').value.trim();
   if (!email || body.length < 2) { showToast('اكتب البريد والنص'); return; }
   try {
-    const res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'admin_note_send', email: email, title: title, body: body, token: AUTH_TOKEN }) });
+    const res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'admin_note_send', targetEmail: email, title: title, body: body, token: AUTH_TOKEN }) });
     const j = await res.json(); if (j.error) { showToast('❌ ' + j.error); return; }
     showToast('✓ وصل الإشعار'); document.getElementById('nsBody').value = ''; document.getElementById('nsTitle').value = '';
   } catch (e) { showToast('❌ تعذّر الاتصال'); }
