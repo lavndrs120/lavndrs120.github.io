@@ -259,6 +259,19 @@
     "description": "دليل المagma هو دليل لاستكشاف السوق والأنشطة من خلال المagma",
     "date": "2026-11-29"
    }
+  },
+  {
+   "id": "oms-package",
+   "title": "How does a small business join Lavenders through the OMS package?",
+   "description": "Steps and pricing for services and products brands",
+   "slug": "how-does-a-small-business-join-lavenders-through-the-oms-package",
+   "date": "2026-11-30",
+   "devto": null,
+   "ar": {
+    "title": "الانضمام إلى لاڤندرز",
+    "description": "إجراءات الانضمام إلى لاڤندرز من خلال حزمة OMS",
+    "date": "2026-11-30"
+   }
   }
  ],
  "failed": {}
