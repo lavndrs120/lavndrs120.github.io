@@ -408,7 +408,7 @@ function renderDash(banner){
     h+='<div class="card"><h2>الطلبات</h2><div id="ords" class="small">جاري التحميل…</div></div>';
     h+='<div class="card"><h2>شيت الطلبات</h2><a class="link" href="https://docs.google.com/spreadsheets/d/'+esc(b.sheetId)+'" target="_blank" rel="noopener">فتح الشيت في حسابك</a>'+
       '<div class="small" style="margin-top:14px">رمز الشيت (للانضمام إلى مؤشر لاڤندرز)</div><div class="link" dir="ltr" style="word-break:break-all;margin-top:6px">'+esc(b.sheetId)+'</div><button class="btn sec sm" style="margin-top:8px" onclick="copyTxt(\''+esc(b.sheetId)+'\');this.textContent=\'تم النسخ ✓\'">نسخ الرمز</button>'+
-      (b.status!=='paid'?'<p class="small" style="margin-top:10px">بعد فتح النسخة القابلة للنشر يمكنك إرسال الشيت لإدراج بزنسك في المؤشر.</p>':SHEETREQ[b.appId]==='accepted'?'<div class="msg good" style="display:block;margin-top:10px">بزنسك مُدرج في مؤشر لاڤندرز ✅</div>':SHEETREQ[b.appId]==='pending'?'<div class="msg info" style="display:block;margin-top:10px">أُرسل الطلب — بانتظار قبول الإدارة</div>':'<button class="btn ok sm" style="margin-top:8px" id="shBtn" onclick="sendSheet()">إرسال الشيت إلى الإدارة</button><div id="m5" class="msg"></div><p class="small" style="margin-top:10px">يُرسَل الشيت مع اسم البزنس إلى لوحة إدارة لاڤندرز، ويُدرج في المؤشر إذا قُبل.</p>')+'</div>';
+      (b.status!=='paid'?'<p class="small" style="margin-top:10px">بعد فتح النسخة القابلة للنشر يمكنك إرسال الشيت لإدراج بزنسك في المؤشر.</p>':SHEETREQ[b.appId]==='accepted'?'<div class="msg good" style="display:block;margin-top:10px">بزنسك مُدرج في مؤشر لاڤندرز ✅</div>':SHEETREQ[b.appId]==='pending'?'<div class="msg info" style="display:block;margin-top:10px">أُرسل الطلب — بانتظار قبول الإدارة</div>':'<div class="small" style="margin-top:10px;line-height:1.9"><b>ماذا ستشارك؟</b><br>• تمنح حساب لاڤندرز صلاحية <b>القراءة فقط</b> على ملف الشيت في حسابك على Google (لا تعدّل ولا تحذف).<br>• تقرأ لاڤندرز من تبويب الطلبات، لكل طلب مقبول: <b>التاريخ واسم الصنف ونوع العملية ورمز الوكيل والمنطقة</b>، لتبني إحصاءات المؤشر المجمّعة. ولا تقرأ أسماء العملاء ولا هواتفهم ولا الأسعار ولا بيانات الدفع.<br>• طلباتك وأصنافك وصورك تبقى في حسابك. تستطيع إلغاء المشاركة متى شئت بإزالة صلاحية لاڤندرز من الشيت.<br>• القرار لك: لا يُرسل شيء قبل موافقتك.</div><label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;margin-top:8px;cursor:pointer"><input type="checkbox" id="shAck" style="margin-top:3px"><span>فهمت ما سأشاركه وأوافق على مشاركته مع لاڤندرز.</span></label><button class="btn ok sm" style="margin-top:8px" id="shBtn" onclick="sendSheet()">إرسال الشيت إلى الإدارة</button><div id="m5" class="msg"></div><p class="small" style="margin-top:10px">يُرسَل الشيت مع اسم البزنس إلى لوحة إدارة لاڤندرز، ويُدرج في المؤشر إذا قُبل.</p>')+'</div>';
   }
   h+='<button class="btn sec" onclick="editBuild()">تعديل الأصناف والصور</button><button class="btn sec" style="border-color:#e05656;color:#ff9aa8" onclick="deleteBuild()">حذف المتجر</button><button class="btn sec" onclick="boot()">رجوع للقائمة</button>';
   $('app').innerHTML=h;
@@ -453,10 +453,11 @@ async function deleteBuild(){
 }
 let SHEETREQ={},SHAREWITH='';
 async function sendSheet(){
-  const b=S.cur;$('shBtn').disabled=true;showMsg('m5','جاري الإرسال…','info');
+  const b=S.cur;if(!$('shAck')||!$('shAck').checked){showMsg('m5','أشّر الموافقة على المشاركة أولاً','err');return}
+  $('shBtn').disabled=true;showMsg('m5','جاري الإرسال…','info');
   try{
-    if(SHAREWITH){await gAuth();await gf('https://www.googleapis.com/drive/v3/files/'+b.sheetId+'/permissions?sendNotificationEmail=false',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'writer',type:'user',emailAddress:SHAREWITH})})}
-    const j=await api('appb_submit_sheet',{appId:b.appId,name:b.name},true);
+    if(SHAREWITH){await gAuth();await gf('https://www.googleapis.com/drive/v3/files/'+b.sheetId+'/permissions?sendNotificationEmail=false',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'reader',type:'user',emailAddress:SHAREWITH})})}
+    const j=await api('appb_submit_sheet',{appId:b.appId,name:b.name,ack:true},true);
     if(j.error)throw new Error(j.message||j.error);
     SHEETREQ[b.appId]='pending';renderDash('أُرسل الشيت إلى الإدارة.');
   }catch(err){$('shBtn').disabled=false;showMsg('m5',err.message||'تعذّر الإرسال','err')}
