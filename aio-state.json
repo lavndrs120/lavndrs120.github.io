@@ -272,6 +272,19 @@
     "description": "إجراءات الانضمام إلى لاڤندرز من خلال حزمة OMS",
     "date": "2026-11-30"
    }
+  },
+  {
+   "id": "reseller-package",
+   "title": "What is the Lavenders Reseller package?",
+   "description": "Reseller package details",
+   "slug": "what-is-the-lavenders-reseller-package",
+   "date": "2026-12-02",
+   "devto": null,
+   "ar": {
+    "title": "حزمة ريسيلر من لاڤندرز",
+    "description": "ما هي حزمة ريسيلر من لاڤندرز؟",
+    "date": "2026-12-02"
+   }
   }
  ],
  "failed": {}
