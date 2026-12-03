@@ -9,7 +9,7 @@ const BACK=(new URLSearchParams(location.search).get('b')||'').trim();
 (function () {
   try {
     var L = window.localStorage, P = 'mkss:';
-    var W = { getItem: function (k) { return L.getItem(P + k); }, setItem: function (k, v) { L.setItem(P + k, String(v)); }, removeItem: function (k) { L.removeItem(P + k); },
+    var W = { getItem: function (k) { return L.getItem(P + k); }, setItem: function (k, v) { L.setItem(P + k, String(v)); }, removeItem: function (k) { L.removeItem(P + k); if (k === 'mkv2_token') { try { Object.keys(L).forEach(function (x) { if (x.indexOf('mkv2_oc:') === 0) L.removeItem(x); }); } catch (e) {} } },
       clear: function () { Object.keys(L).filter(function (k) { return k.indexOf(P) === 0; }).forEach(function (k) { L.removeItem(k); }); },
       key: function (i) { var a = Object.keys(L).filter(function (k) { return k.indexOf(P) === 0; }); return a[i] == null ? null : a[i].slice(P.length); },
       get length() { return Object.keys(L).filter(function (k) { return k.indexOf(P) === 0; }).length; } };
@@ -203,11 +203,32 @@ const BACK=(new URLSearchParams(location.search).get('b')||'').trim();
       clearTimeout(bt); if (ms) bt = setTimeout(function () { bar.style.display = 'none'; }, ms);
     } catch (e) {}
   }
+  /* حفظ آخر نسخة من بيانات القراءة على جهاز المستخدم نفسه ليتصفح بلا إنترنت (تُمسح عند انتهاء الجلسة) */
+  var OC = 'mkv2_oc:', OK = /[?&]action=(data|month|public_index|my_progress|my_subscriptions|subscription_status|magma_directory|my_business_portal|terms)(&|$)/;
+  function tokOf(input, init) { try { var h = (init && init.headers) || (input && input.headers), v = ''; if (h) v = typeof h.get === 'function' ? (h.get('Authorization') || '') : (h.Authorization || h.authorization || ''); return /^Bearer /.test(v) ? v.slice(7) : ''; } catch (e) { return ''; } }
+  function ocKey(u, tk) { try { var x = new URL(u, location.href), a = x.searchParams.get('action') || '', t = x.searchParams.get('token') || tk || ''; return OC + a + ':' + (t ? t.slice(-24) : 'anon') + ':' + (x.searchParams.get('month') || ''); } catch (e) { return ''; } }
+  function ocClear() { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(OC) === 0) localStorage.removeItem(k); }); } catch (e) {} }
+  function ocGet(u, tk) { try { var k = ocKey(u, tk), v = k && localStorage.getItem(k); if (!v) return null; var o = JSON.parse(v); if (!o || Date.now() - o.t > 14 * 86400000) { localStorage.removeItem(k); return null; } return o; } catch (e) { return null; } }
+  function ocPut(u, txt, tk) { try { var k = ocKey(u, tk); if (!k || txt.length > 900000) return; localStorage.setItem(k, JSON.stringify({ t: Date.now(), b: txt })); } catch (e) { try { ocClear(); } catch (e2) {} } }
+  function ocServe(o) { showBar('📴 تتصفح آخر نسخة محفوظة على جهازك — الإجراءات تحتاج اتصالاً.', 'info', 0); return new Response(o.b, { status: 200, headers: { 'Content-Type': 'application/json' } }); }
   if (rf) {
     window.fetch = function (input, init) {
       var url = typeof input === 'string' ? input : (input && input.url) || '', method = String((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+      var cacheable = isApi(url) && method === 'GET' && OK.test(url), tk = tokOf(input, init);
+      if (cacheable && navigator.onLine === false) { var c0 = ocGet(url, tk); if (c0) return Promise.resolve(ocServe(c0)); }
       if (isApi(url) && method !== 'GET' && navigator.onLine === false) { showBar(MSG, 'warn', 4000); return Promise.resolve(offResp()); }
-      return rf(input, init).catch(function (err) { if (isApi(url) && method !== 'GET') { showBar(MSG, 'warn', 4000); return offResp(); } throw err; });
+      return rf(input, init).then(function (r) {
+        if (cacheable && r && r.ok) {
+          r.clone().text().then(function (txt) {
+            try { var j = JSON.parse(txt); if (j && j.code === 401) ocClear(); else if (j && !j.error && !(j.code >= 400)) ocPut(url, txt, tk); } catch (e) {}
+          }).catch(function () {});
+        }
+        return r;
+      }).catch(function (err) {
+        if (cacheable) { var c1 = ocGet(url, tk); if (c1) return ocServe(c1); }
+        if (isApi(url) && method !== 'GET') { showBar(MSG, 'warn', 4000); return offResp(); }
+        throw err;
+      });
     };
   }
   window.addEventListener('offline', function () { showBar('📴 أنت غير متصل — الإجراءات تحتاج اتصالاً.', 'info', 0); });
@@ -515,6 +536,10 @@ button {
 
   <!-- الاشتراكات الفعّالة + إلغاء عضوية محددة -->
   <div class="glass section">
+    <h2>↩️ طلبات الاسترداد والإلغاء <span class="badge" id="cancelReqCount">0</span></h2>
+    <div id="cancelReqList"><div class="empty">جاري التحميل...</div></div>
+  </div>
+  <div class="glass section">
     <h2>✅ الاشتراكات الفعّالة <span class="badge" id="activeSubCount">0</span></h2>
     <div id="activeSubList"><div class="empty">جاري التحميل...</div></div>
   </div>
@@ -663,7 +688,7 @@ async function boot() {
       const j = await res.json(); m.textContent = j.error ? ('❌ ' + j.error) : ('✅ ' + (j.message || 'تم'));
     } catch (e) { m.textContent = '❌ تعذّر الاتصال'; }
   };
-  setTimeout(() => { loadAuditLog(); loadApEarnings(); loadCapacity(); loadWaitlist(); loadFranchises(); loadOmsMembers(); loadMovementRequests(); loadFranchiseBiz(); loadResellerReqs(); loadVerification(); loadVerifyReqs(); loadUserNotes(); loadBusinessRequests(); loadAppSheetReqs(); loadAppBuilds(); loadDonations(); loadFundingForms(); loadActiveSubs(); loadStageVal(); }, 1500);
+  setTimeout(() => { loadAuditLog(); loadApEarnings(); loadCapacity(); loadWaitlist(); loadFranchises(); loadOmsMembers(); loadMovementRequests(); loadFranchiseBiz(); loadResellerReqs(); loadVerification(); loadVerifyReqs(); loadUserNotes(); loadBusinessRequests(); loadAppSheetReqs(); loadAppBuilds(); loadDonations(); loadFundingForms(); loadActiveSubs(); loadCancelReqs(); loadStageVal(); }, 1500);
 }
 function redirectToDashboard(msg) {
   try { sessionStorage.setItem('mkv2_flash', msg || ''); sessionStorage.removeItem('mkv2_stay_dash'); } catch (e) {}
@@ -1183,6 +1208,29 @@ async function loadAppBuilds() {
       const j = await adminPost({ action: 'admin_appb_delete', appId: r.appId });
       showToast(j.error ? j.error : '✓ حُذف'); loadAppBuilds();
     });
+  } catch (e) { el.innerHTML = '<div class="empty">تعذّر التحميل</div>'; }
+}
+async function loadCancelReqs() {
+  const el = document.getElementById('cancelReqList'); if (!el) return;
+  try {
+    const data = await authGet('admin_cancel_requests');
+    const rows = data.rows || [], pend = rows.filter(r => r.status === 'pending');
+    document.getElementById('cancelReqCount').textContent = pend.length;
+    if (!rows.length) { el.innerHTML = '<div class="empty">لا طلبات</div>'; return; }
+    el.innerHTML = rows.map((r, i) => `
+      <div class="row"><div class="info"><div class="email">${esc(r.email)}</div>
+        <div class="meta">${esc(r.tierName)} · ${r.kind === 'refund' ? '💵 استرداد نقدي (ضمن 21 يوماً)' : 'إلغاء بعد 21 يوماً'} · ${r.scope === 'account' ? 'مع حذف الحساب' : 'الاشتراك فقط'} · $${esc(r.amount)} · ${esc(fmtDate(r.at))} · ${r.status === 'pending' ? '⏳ بانتظارك' : esc(r.status)}${r.txnRef ? ' · مرجع: ' + esc(r.txnRef) : ''}</div></div>
+        ${r.status === 'pending' ? `<div class="btns"><button class="approve" data-ca="${i}">قبول وتنفيذ</button><button class="reject" data-cr="${i}">رفض</button></div>` : ''}</div>`).join('');
+    const decide = async (r, decision, b) => {
+      let note = prompt(decision === 'approve' ? (r.kind === 'refund' ? 'سيُغلق الاشتراك. حوّل المبلغ $' + r.amount + ' للمشترك يدوياً بعد التنفيذ.\nملاحظة (اختياري):' : 'ملاحظة (اختياري):') : 'سبب الرفض (يصل المشترك):', '');
+      if (note === null) return; b.disabled = true;
+      const d = await adminPost({ action: 'admin_cancel_decide', id: r.id, decision, note });
+      if (d.error) { showToast('خطأ: ' + d.error); b.disabled = false; return; }
+      showToast('✓ تم' + (d.warnings && d.warnings.length ? ' — ' + d.warnings.join(' | ') : '') + (d.refund ? ' — حوّل $' + d.amount + ' للمشترك' : ''));
+      loadCancelReqs(); loadActiveSubs(); loadOmsMembers(); loadCapacity();
+    };
+    el.querySelectorAll('[data-ca]').forEach(b => b.onclick = () => decide(rows[+b.dataset.ca], 'approve', b));
+    el.querySelectorAll('[data-cr]').forEach(b => b.onclick = () => decide(rows[+b.dataset.cr], 'reject', b));
   } catch (e) { el.innerHTML = '<div class="empty">تعذّر التحميل</div>'; }
 }
 async function loadActiveSubs() {
@@ -1767,6 +1815,5 @@ window.addEventListener('load', async function() { try { await window.MKT_CFG; }
 <script>
 (function(){var n=0;setInterval(function(){var w=document.getElementById('gsiButtonWrap');if(!w||!window.MKT_loginUI)return;if(!document.getElementById('mktLg'))MKT_loginUI();else if(document.getElementById('mktToCode')==null&&document.getElementById('mktE')||document.getElementById('mktK')||document.getElementById('mktG'))w.style.display='none';},500);})();
 </script>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d361bba7041d4a1bbc4d5aba1003356b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
