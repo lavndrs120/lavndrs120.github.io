@@ -665,6 +665,7 @@ async function sendUserNote() {
 
 // ── 🔔 الإشعارات: كل ما يحتاج مراجعة الأدمن، والضغط على إشعار يوجّهك إلى مكانه
 const NOTIF_DEFS = [
+  { a: 'admin_cancel_requests',       t: 'طلبات استرداد / حذف اشتراك بانتظار قرارك', el: 'cancelReqList', n: d => (d.rows || []).filter(r => r.status === 'pending').length },
   { a: 'admin_reseller_requests',     t: 'طلبات ريسلر (بيع / تفاوض) بانتظار قرارك', el: 'rsList',   n: d => (d.rows || []).length },
   { a: 'admin_franchise_biz',         t: 'طلبات إضافة بزنس لأسواق الفرانشايز',       el: 'fbList',   n: d => (d.rows || []).length },
   { a: 'admin_movement_requests',     t: 'طلبات المسار الثاني (قبول وتفعيل)',        el: 'mvList',   n: d => (d.rows || []).length },
@@ -924,7 +925,7 @@ async function loadCancelReqs() {
     if (!rows.length) { el.innerHTML = '<div class="empty">لا طلبات</div>'; return; }
     el.innerHTML = rows.map((r, i) => `
       <div class="row"><div class="info"><div class="email">${esc(r.email)}</div>
-        <div class="meta">${esc(r.tierName)} · ${r.kind === 'refund' ? '💵 استرداد نقدي (ضمن 21 يوماً)' : 'إلغاء بعد 21 يوماً'} · ${r.scope === 'account' ? 'مع حذف الحساب' : 'الاشتراك فقط'} · $${esc(r.amount)} · ${esc(fmtDate(r.at))} · ${r.status === 'pending' ? '⏳ بانتظارك' : esc(r.status)}${r.txnRef ? ' · مرجع: ' + esc(r.txnRef) : ''}</div></div>
+        <div class="meta">${esc(r.tierName)} · ${r.kind === 'refund' ? '💵 استرداد نقدي (ضمن 21 يوماً)' : 'حذف اشتراك (بعد 21 يوماً، بدون استرداد)'} · ${r.scope === 'account' ? 'مع حذف الحساب' : 'الاشتراك فقط'} · $${esc(r.amount)} · ${esc(r.at ? fmtDate(r.at) : '')} · ${r.status === 'pending' ? '⏳ بانتظارك' : esc(r.status)}${r.txnRef ? ' · مرجع: ' + esc(r.txnRef) : ''}</div></div>
         ${r.status === 'pending' ? `<div class="btns"><button class="approve" data-ca="${i}">قبول وتنفيذ</button><button class="reject" data-cr="${i}">رفض</button></div>` : ''}</div>`).join('');
     const decide = async (r, decision, b) => {
       let note = prompt(decision === 'approve' ? (r.kind === 'refund' ? 'سيُغلق الاشتراك. حوّل المبلغ $' + r.amount + ' للمشترك يدوياً بعد التنفيذ.\nملاحظة (اختياري):' : 'ملاحظة (اختياري):') : 'سبب الرفض (يصل المشترك):', '');
