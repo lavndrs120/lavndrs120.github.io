@@ -285,6 +285,19 @@
     "description": "ما هي حزمة ريسيلر من لاڤندرز؟",
     "date": "2026-12-02"
    }
+  },
+  {
+   "id": "franchise-package",
+   "title": "How does the Lavenders Franchise package work?",
+   "description": "How the Lavenders Franchise package works",
+   "slug": "how-does-the-lavenders-franchise-package-work",
+   "date": "2026-12-03",
+   "devto": null,
+   "ar": {
+    "title": "كيف يعمل حزمة فرنشايز لاڤندرز؟",
+    "description": "حجز ومدفوعات لكل عمل وحدود المقاعد",
+    "date": "2026-12-03"
+   }
   }
  ],
  "failed": {}
