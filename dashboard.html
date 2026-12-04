@@ -829,7 +829,7 @@ input,textarea,[contenteditable="true"],[contenteditable=""]{-webkit-user-select
 
 
 <script>
-/*LIVE_DATA_START*/window.LAST_PUBLIC_INDEX={"index": {"NAV": "0.00", "change": "0.00", "changePercent": "0.00", "dayHigh": "0.00", "dayLow": "0.00", "volatility": "0.00"}, "timestamp": "2026-12-04T10:34:25"};/*LIVE_DATA_END*/
+/*LIVE_DATA_START*/window.LAST_PUBLIC_INDEX={"index": {"NAV": "0.00", "change": "0.00", "changePercent": "0.00", "dayHigh": "0.00", "dayLow": "0.00", "volatility": "0.00"}, "timestamp": "2026-11-28T07:14:22"};/*LIVE_DATA_END*/
 </script>
 <script>
 // ── Config ──
@@ -1937,7 +1937,7 @@ async function loadData(isRetry) {
     } else {
       document.getElementById('loadingWrap').innerHTML =
         '<div style="text-align:center;color:#F43F5E;padding:40px;">فشل الاتصال<br>' +
-        '<small style="color:var(--text-dim);">' + e.message + '</small></div>';
+        '<small style="color:var(--text-dim);">' + esc(String((e && e.message) || '')).slice(0, 200) + '</small></div>';
     }
   }
 }
