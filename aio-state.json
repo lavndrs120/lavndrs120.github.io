@@ -298,6 +298,19 @@
     "description": "حجز ومدفوعات لكل عمل وحدود المقاعد",
     "date": "2026-12-03"
    }
+  },
+  {
+   "id": "tycoon-package",
+   "title": "What is the Tycoon package in Lavenders?",
+   "description": "Description of the Tycoon package in Lavenders",
+   "slug": "what-is-the-tycoon-package-in-lavenders",
+   "date": "2026-12-04",
+   "devto": null,
+   "ar": {
+    "title": "ما هو حزمة تاون في لاڤندرز؟",
+    "description": "وصف للحزمة تاون في لاڤندرز",
+    "date": "2026-12-04"
+   }
   }
  ],
  "failed": {}
