@@ -311,6 +311,19 @@
     "description": "وصف للحزمة تاون في لاڤندرز",
     "date": "2026-12-04"
    }
+  },
+  {
+   "id": "what-lavenders-does-not-offer",
+   "title": "What does Lavenders not offer?",
+   "description": "What Lavenders does not offer to its users",
+   "slug": "what-does-lavenders-not-offer",
+   "date": "2026-12-05",
+   "devto": null,
+   "ar": {
+    "title": "ما لا يقدمه لاڤندرز",
+    "description": "لاڤندرز لا يقدم شراء أو بيع أو تداول أسهم",
+    "date": "2026-12-05"
+   }
   }
  ],
  "failed": {}
