@@ -324,6 +324,19 @@
     "description": "لاڤندرز لا يقدم شراء أو بيع أو تداول أسهم",
     "date": "2026-12-05"
    }
+  },
+  {
+   "id": "ai-agents-and-lavenders",
+   "title": "How can AI assistants and agents read Lavenders information?",
+   "description": "Lavenders information for AI assistants and agents",
+   "slug": "how-can-ai-assistants-and-agents-read-lavenders-information",
+   "date": "2026-12-06",
+   "devto": null,
+   "ar": {
+    "title": "كيف تقرأ المساعدين الذكيين معلومات لاڤندرز؟",
+    "description": "معلومات عن كيفية قراءة المساعدين الذكيين لمعلومات لاڤندرز",
+    "date": "2026-12-06"
+   }
   }
  ],
  "failed": {}
