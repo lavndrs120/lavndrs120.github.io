@@ -337,6 +337,19 @@
     "description": "معلومات عن كيفية قراءة المساعدين الذكيين لمعلومات لاڤندرز",
     "date": "2026-12-06"
    }
+  },
+  {
+   "id": "mcp-server-lavenders",
+   "title": "What is the Lavenders MCP server and which tools does it expose?",
+   "description": "Lavenders MCP server and its tools",
+   "slug": "what-is-the-lavenders-mcp-server-and-which-tools-does-it-expose",
+   "date": "2026-12-07",
+   "devto": null,
+   "ar": {
+    "title": "ما هو خادم Lavenders MCP؟",
+    "description": "خادم Lavenders MCP وادواته",
+    "date": "2026-12-07"
+   }
   }
  ],
  "failed": {}
