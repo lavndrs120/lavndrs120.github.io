@@ -350,6 +350,19 @@
     "description": "خادم Lavenders MCP وادواته",
     "date": "2026-12-07"
    }
+  },
+  {
+   "id": "live-index-card",
+   "title": "What does the live LAVNDR120 index card show?",
+   "description": "Live index card shows net asset value and more",
+   "slug": "what-does-the-live-lavndr120-index-card-show",
+   "date": "2026-12-08",
+   "devto": null,
+   "ar": {
+    "title": "ماذا يظهر بطاقة مؤشر LAVNDR120 الحية؟",
+    "description": "معلومات حول مؤشر LAVNDR120",
+    "date": "2026-12-08"
+   }
   }
  ],
  "failed": {}
