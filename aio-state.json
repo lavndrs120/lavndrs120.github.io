@@ -363,6 +363,19 @@
     "description": "معلومات حول مؤشر LAVNDR120",
     "date": "2026-12-08"
    }
+  },
+  {
+   "id": "try-before-subscribing",
+   "title": "Can I try Lavenders before subscribing?",
+   "description": "Demo previews with sample data",
+   "slug": "can-i-try-lavenders-before-subscribing",
+   "date": "2026-12-13",
+   "devto": null,
+   "ar": {
+    "title": "يمكنني تجربة لاڤندرز قبل الاشتراك؟",
+    "description": "تجربة لاڤندرز قبل الاشتراك",
+    "date": "2026-12-13"
+   }
   }
  ],
  "failed": {
