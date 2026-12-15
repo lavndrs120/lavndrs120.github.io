@@ -376,6 +376,19 @@
     "description": "تجربة لاڤندرز قبل الاشتراك",
     "date": "2026-12-13"
    }
+  },
+  {
+   "id": "mobile-app",
+   "title": "Is there a Lavenders mobile app?",
+   "description": "Lavenders has an Android app available for download",
+   "slug": "is-there-a-lavenders-mobile-app",
+   "date": "2026-12-15",
+   "devto": null,
+   "ar": {
+    "title": "هل توجد تطبيق لاڤندرز المحمول؟",
+    "description": "تطبيق لاڤندرز المحمول هو تطبيق أندرويد متاح على الموقع الرسمي",
+    "date": "2026-12-15"
+   }
   }
  ],
  "failed": {
