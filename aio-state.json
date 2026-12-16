@@ -402,6 +402,19 @@
     "description": "ماذا يظهر سلوك المستهلك في لاڤندرز",
     "date": "2026-12-16"
    }
+  },
+  {
+   "id": "how-real-orders-show-behaviour",
+   "title": "How do real orders show what consumers actually do?",
+   "description": "Understanding consumer behaviour through real orders",
+   "slug": "how-do-real-orders-show-what-consumers-actually-do",
+   "date": "2026-12-16",
+   "devto": null,
+   "ar": {
+    "title": "سلوك المستهلك الحقيقي",
+    "description": "كيف تظهر الطلبات الحقيقية سلوك المستهلك",
+    "date": "2026-12-16"
+   }
   }
  ],
  "failed": {
