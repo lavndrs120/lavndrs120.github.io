@@ -389,6 +389,19 @@
     "description": "تطبيق لاڤندرز المحمول هو تطبيق أندرويد متاح على الموقع الرسمي",
     "date": "2026-12-15"
    }
+  },
+  {
+   "id": "consumer-behaviour-revealed",
+   "title": "What consumer behaviour does Lavenders reveal?",
+   "description": "Lavenders reveals consumer behaviour through real orders",
+   "slug": "what-consumer-behaviour-does-lavenders-reveal",
+   "date": "2026-12-16",
+   "devto": null,
+   "ar": {
+    "title": "سلوك المستهلك في لاڤندرز",
+    "description": "ماذا يظهر سلوك المستهلك في لاڤندرز",
+    "date": "2026-12-16"
+   }
   }
  ],
  "failed": {
