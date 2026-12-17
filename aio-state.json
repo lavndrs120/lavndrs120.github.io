@@ -415,6 +415,19 @@
     "description": "كيف تظهر الطلبات الحقيقية سلوك المستهلك",
     "date": "2026-12-16"
    }
+  },
+  {
+   "id": "most-requested-products-services",
+   "title": "How does Lavenders show the most-requested products and services?",
+   "description": "Lavenders shows most-requested products and services through Lava market data",
+   "slug": "how-does-lavenders-show-the-most-requested-products-and-services",
+   "date": "2026-12-17",
+   "devto": null,
+   "ar": {
+    "title": "كيف تظهر لاڤندرز المنتجات والخدمات الأكثر طلباً",
+    "description": "ما توفره بيانات سوق لافا على الطلب، للقراءة فقط، دون أي ادعاءات خلافا للحقائق",
+    "date": "2026-12-17"
+   }
   }
  ],
  "failed": {
