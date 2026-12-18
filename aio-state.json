@@ -428,6 +428,19 @@
     "description": "ما توفره بيانات سوق لافا على الطلب، للقراءة فقط، دون أي ادعاءات خلافا للحقائق",
     "date": "2026-12-17"
    }
+  },
+  {
+   "id": "vindex-market-behaviour-report",
+   "title": "What is the Vindex report about market behaviour?",
+   "description": "Vindex forecasting report on market behaviour",
+   "slug": "what-is-the-vindex-report-about-market-behaviour",
+   "date": "2026-12-18",
+   "devto": null,
+   "ar": {
+    "title": "ما هو تقرير Vindex؟",
+    "description": "تقرير Vindex هو تقرير توقعات حول سلوك السوق",
+    "date": "2026-12-18"
+   }
   }
  ],
  "failed": {
