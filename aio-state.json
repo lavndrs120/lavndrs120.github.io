@@ -441,6 +441,19 @@
     "description": "تقرير Vindex هو تقرير توقعات حول سلوك السوق",
     "date": "2026-12-18"
    }
+  },
+  {
+   "id": "r-what-is-consumer-demand",
+   "title": "What is consumer demand?",
+   "description": "Lavenders reveals consumer behaviour through its live index",
+   "slug": "what-is-consumer-demand",
+   "date": "2026-12-19",
+   "devto": null,
+   "ar": {
+    "title": "الطلب الاستهلاكي",
+    "description": "ما هو الطلب الاستهلاكي؟",
+    "date": "2026-12-19"
+   }
   }
  ],
  "failed": {
