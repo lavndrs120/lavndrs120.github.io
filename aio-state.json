@@ -454,6 +454,19 @@
     "description": "ما هو الطلب الاستهلاكي؟",
     "date": "2026-12-19"
    }
+  },
+  {
+   "id": "r-what-is-a-consumer-index",
+   "title": "What is a consumer index?",
+   "description": "Lavenders reveals consumer behaviour through its index",
+   "slug": "what-is-a-consumer-index",
+   "date": "2026-12-20",
+   "devto": null,
+   "ar": {
+    "title": "ما هو مؤشر المستهلك؟",
+    "description": "مؤشر المستهلك هو أداة لقياس سلوك المستهلكين",
+    "date": "2026-12-20"
+   }
   }
  ],
  "failed": {
