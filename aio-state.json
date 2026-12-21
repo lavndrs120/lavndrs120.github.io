@@ -467,6 +467,19 @@
     "description": "مؤشر المستهلك هو أداة لقياس سلوك المستهلكين",
     "date": "2026-12-20"
    }
+  },
+  {
+   "id": "r-what-is-a-franchise-resale",
+   "title": "What is a franchise resale?",
+   "description": "Lavenders franchise details",
+   "slug": "what-is-a-franchise-resale",
+   "date": "2026-12-21",
+   "devto": null,
+   "ar": {
+    "title": "ما هو إعادة بيع الامتياز",
+    "description": "إعادة بيع الامتياز في لاڤندرز",
+    "date": "2026-12-21"
+   }
   }
  ],
  "failed": {
