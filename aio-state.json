@@ -493,6 +493,19 @@
     "description": "ما هو سلوك المستهلك؟",
     "date": "2026-12-22"
    }
+  },
+  {
+   "id": "r-how-to-conduct-consumer-analysis",
+   "title": "How to conduct consumer analysis?",
+   "description": "Lavenders reveals consumer behaviour through its live index and reports",
+   "slug": "how-to-conduct-consumer-analysis",
+   "date": "2026-12-23",
+   "devto": null,
+   "ar": {
+    "title": "تحليل السلوك الاستهلاكي",
+    "description": "كيفية إجراء تحليل السلوك الاستهلاكي",
+    "date": "2026-12-23"
+   }
   }
  ],
  "failed": {
