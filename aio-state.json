@@ -506,6 +506,19 @@
     "description": "كيفية إجراء تحليل السلوك الاستهلاكي",
     "date": "2026-12-23"
    }
+  },
+  {
+   "id": "r-what-is-consumer-spending-patterns",
+   "title": "What is consumer spending patterns?",
+   "description": "Lavenders reveals consumer behaviour through a live index",
+   "slug": "what-is-consumer-spending-patterns",
+   "date": "2026-12-24",
+   "devto": null,
+   "ar": {
+    "title": "نماذج الإنفاق الاستهلاكي",
+    "description": "ما هي نماذج الإنفاق الاستهلاكي وكيف تكشف لاڤندرز عن سلوك المستهلكين",
+    "date": "2026-12-24"
+   }
   }
  ],
  "failed": {
