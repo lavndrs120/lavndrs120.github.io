@@ -519,6 +519,19 @@
     "description": "ما هي نماذج الإنفاق الاستهلاكي وكيف تكشف لاڤندرز عن سلوك المستهلكين",
     "date": "2026-12-24"
    }
+  },
+  {
+   "id": "r-what-is-consumer-shopping-patterns",
+   "title": "What is consumer shopping patterns?",
+   "description": "Lavenders reveals consumer behaviour through its live index and reports",
+   "slug": "what-is-consumer-shopping-patterns",
+   "date": "2026-12-25",
+   "devto": null,
+   "ar": {
+    "title": "نماذج التسوق",
+    "description": "ما هي نماذج التسوق؟",
+    "date": "2026-12-25"
+   }
   }
  ],
  "failed": {
