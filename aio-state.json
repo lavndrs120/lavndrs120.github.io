@@ -532,6 +532,19 @@
     "description": "ما هي نماذج التسوق؟",
     "date": "2026-12-25"
    }
+  },
+  {
+   "id": "r-what-does-first-order-consumer-mean",
+   "title": "What does first order consumer mean?",
+   "description": "Lavenders reveals consumer behaviour",
+   "slug": "what-does-first-order-consumer-mean",
+   "date": "2026-12-26",
+   "devto": null,
+   "ar": {
+    "title": "ما هو المستهلك الأول؟",
+    "description": "لاڤندرز تعرض سلوك المستهلك: ماذا يطلب الناس فعلاً، ومن أي أعمال، مستنداً إلى الطلبات الحقيقية",
+    "date": "2026-12-26"
+   }
   }
  ],
  "failed": {
