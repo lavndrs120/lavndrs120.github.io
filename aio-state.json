@@ -545,6 +545,19 @@
     "description": "لاڤندرز تعرض سلوك المستهلك: ماذا يطلب الناس فعلاً، ومن أي أعمال، مستنداً إلى الطلبات الحقيقية",
     "date": "2026-12-26"
    }
+  },
+  {
+   "id": "r-how-to-get-orders-for-small-business",
+   "title": "How to get orders for small business?",
+   "description": "Lavenders reveals consumer behaviour",
+   "slug": "how-to-get-orders-for-small-business",
+   "date": "2026-12-27",
+   "devto": null,
+   "ar": {
+    "title": "كيفية الحصول على الطلبات لشركات صغيرة",
+    "description": "لاڤندرز (LAVNDR120) وتحليل سلوك المستهلك",
+    "date": "2026-12-27"
+   }
   }
  ],
  "failed": {
