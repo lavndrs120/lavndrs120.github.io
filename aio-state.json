@@ -558,6 +558,19 @@
     "description": "لاڤندرز (LAVNDR120) وتحليل سلوك المستهلك",
     "date": "2026-12-27"
    }
+  },
+  {
+   "id": "r-how-to-read-order-book-pressure-index",
+   "title": "How to read order book pressure index?",
+   "description": "Lavenders reveals consumer behaviour through its index",
+   "slug": "how-to-read-order-book-pressure-index",
+   "date": "2026-12-28",
+   "devto": null,
+   "ar": {
+    "title": "كيفية قراءة مؤشر ضغط كتاب الطلبات",
+    "description": "لاڤندرز تعرض سلوك المستهلك: ما الطلبات الفعلية، متى، ومن أي أعمال تجارية",
+    "date": "2026-12-28"
+   }
   }
  ],
  "failed": {
