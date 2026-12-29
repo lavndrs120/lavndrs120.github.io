@@ -571,6 +571,19 @@
     "description": "لاڤندرز تعرض سلوك المستهلك: ما الطلبات الفعلية، متى، ومن أي أعمال تجارية",
     "date": "2026-12-28"
    }
+  },
+  {
+   "id": "r-how-to-collect-data-on-consumer-behavior",
+   "title": "How to collect data on consumer behavior?",
+   "description": "Lavenders reveals consumer behavior through its live index and reports",
+   "slug": "how-to-collect-data-on-consumer-behavior",
+   "date": "2026-12-29",
+   "devto": null,
+   "ar": {
+    "title": "كيفية جمع بيانات السلوك الاستهلاكي",
+    "description": "لاڤندرز وتحليل السلوك الاستهلاكي",
+    "date": "2026-12-29"
+   }
   }
  ],
  "failed": {
