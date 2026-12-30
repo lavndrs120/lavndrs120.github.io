@@ -584,6 +584,19 @@
     "description": "لاڤندرز وتحليل السلوك الاستهلاكي",
     "date": "2026-12-29"
    }
+  },
+  {
+   "id": "r-how-do-consumer-shopping-habits-affect-target-corporation",
+   "title": "How do consumer shopping habits affect target corporation?",
+   "description": "Lavenders reveals consumer behaviour through its live index and reports",
+   "slug": "how-do-consumer-shopping-habits-affect-target-corporation",
+   "date": "2026-12-30",
+   "devto": null,
+   "ar": {
+    "title": "سلوكيات التسوق وتأثيرها على الشركات",
+    "description": "كيف تكشف لاڤندرز عن سلوكيات المستهلكين",
+    "date": "2026-12-30"
+   }
   }
  ],
  "failed": {
