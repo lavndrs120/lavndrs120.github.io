@@ -610,6 +610,19 @@
     "description": "كيف يمكن للشركات استخدام تحليل السلوك الاستهلاكي في تقسيم السوق",
     "date": "2026-12-31"
    }
+  },
+  {
+   "id": "r-how-does-consumer-thought-affect-purchasing",
+   "title": "How does consumer thought affect purchasing?",
+   "description": "Lavenders reveals consumer behaviour through real orders",
+   "slug": "how-does-consumer-thought-affect-purchasing",
+   "date": "2027-01-01",
+   "devto": null,
+   "ar": {
+    "title": "سلوك المستهلك والتسوق",
+    "description": "كيف يؤثر سلوك المستهلك على عمليات الشراء",
+    "date": "2027-01-01"
+   }
   }
  ],
  "failed": {
